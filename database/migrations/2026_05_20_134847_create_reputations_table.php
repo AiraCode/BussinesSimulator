@@ -6,20 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('reputations', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('company_id')->constrained()->onDelete('cascade');
+            $table->integer('public_trust')->default(50);
+            $table->integer('customer_satisfaction')->default(50);
+            $table->string('media_sentiment')->default('neutral');
+            $table->integer('brand_strength')->default(30);
+            $table->integer('controversy_level')->default(0);
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('reputations');

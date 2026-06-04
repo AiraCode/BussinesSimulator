@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('employees', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('company_id')->constrained()->onDelete('cascade');
+            $table->string('name');
+            $table->string('role'); // e.g., Manager, Engineer, Marketer
+            $table->decimal('salary', 10, 2)->default(5000);
+            $table->integer('morale')->default(75); // 0-100
+            $table->integer('burnout')->default(0); // 0-100
+            $table->integer('productivity')->default(80); // 0-100
             $table->timestamps();
         });
     }

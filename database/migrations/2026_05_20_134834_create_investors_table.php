@@ -6,20 +6,19 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('investors', function (Blueprint $table) {
             $table->id();
+            $table->string('investor_name');
+            $table->integer('confidence')->default(50); // 0-100
+            $table->integer('shares_owned')->default(0);
+            $table->string('risk_tolerance')->default('medium'); // low, medium, high
+            $table->decimal('investment_value', 15, 2)->default(0);
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('investors');

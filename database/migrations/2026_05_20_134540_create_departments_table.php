@@ -13,6 +13,10 @@ return new class extends Migration
     {
         Schema::create('departments', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('company_id')->constrained()->onDelete('cascade');
+            $table->string('name');
+            $table->integer('level')->default(1);
+            $table->integer('efficiency')->default(100);
             $table->timestamps();
         });
     }

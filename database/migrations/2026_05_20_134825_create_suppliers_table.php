@@ -6,20 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('suppliers', function (Blueprint $table) {
             $table->id();
+            $table->string('supplier_name');
+            $table->integer('reliability')->default(80); // 0-100
+            $table->decimal('material_cost', 10, 2)->default(50);
+            $table->integer('shipping_time')->default(3); // days
+            $table->integer('quality_level')->default(3); // 1-5
+            $table->integer('disruption_risk')->default(10); // 0-100
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('suppliers');

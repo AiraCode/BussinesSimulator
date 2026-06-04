@@ -13,6 +13,11 @@ return new class extends Migration
     {
         Schema::create('events', function (Blueprint $table) {
             $table->id();
+            $table->string('title');
+            $table->text('description');
+            $table->string('impact_type'); // e.g., 'cash', 'reputation', 'market_demand'
+            $table->decimal('impact_value', 10, 2);
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }

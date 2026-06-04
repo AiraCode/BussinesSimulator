@@ -1,25 +1,37 @@
-<x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.') }}
+@extends('layouts.guest')
+
+@section('content')
+    <div class="mb-6">
+        <h2 class="text-lg font-bold text-white">Reset Password</h2>
+        <p class="text-xs text-slate-500 mt-1">Enter your email to receive a password reset link.</p>
     </div>
 
-    <!-- Session Status -->
-    <x-auth-session-status class="mb-4" :status="session('status')" />
+    @if (session('status'))
+        <div class="mb-4 text-sm text-amber-400">
+            {{ session('status') }}
+        </div>
+    @endif
 
-    <form method="POST" action="{{ route('password.email') }}">
+    <form method="POST" action="{{ route('password.email') }}" class="space-y-4">
         @csrf
 
-        <!-- Email Address -->
         <div>
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autofocus />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Email</label>
+            <input type="email" name="email" value="{{ old('email') }}" required autofocus
+                class="w-full bg-slate-900/60 border border-slate-600/50 rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:border-amber-500/60 focus:ring-1 focus:ring-amber-500/40 outline-none transition"
+                placeholder="ceo@company.com">
+            @error('email')
+                <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
+            @enderror
         </div>
 
-        <div class="flex items-center justify-end mt-4">
-            <x-primary-button>
-                {{ __('Email Password Reset Link') }}
-            </x-primary-button>
+        <button type="submit"
+            class="w-full bg-amber-600 hover:bg-amber-500 text-white font-semibold py-2.5 rounded-lg text-sm transition shadow-lg shadow-amber-900/20">
+            Send Reset Link
+        </button>
+
+        <div class="text-center">
+            <a href="{{ route('login') }}" class="text-xs text-slate-500 hover:text-amber-400 transition">Back to Sign In</a>
         </div>
     </form>
-</x-guest-layout>
+@endsection

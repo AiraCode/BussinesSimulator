@@ -13,6 +13,13 @@ return new class extends Migration
     {
         Schema::create('markets', function (Blueprint $table) {
             $table->id();
+            $table->string('industry_name');
+            $table->decimal('market_size', 20, 2)->default(1000000);
+            $table->decimal('growth_rate', 5, 2)->default(1.0);
+            $table->string('trend')->default('stable');
+            $table->integer('competition_level')->default(50);
+            $table->integer('customer_interest')->default(50);
+            $table->string('regional_demand')->default('global');
             $table->timestamps();
         });
     }

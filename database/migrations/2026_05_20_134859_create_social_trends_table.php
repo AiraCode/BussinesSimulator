@@ -6,20 +6,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('social_trends', function (Blueprint $table) {
             $table->id();
+            $table->string('trend_name');
+            $table->integer('popularity')->default(50); // 0-100
+            $table->string('industry_effect')->default('neutral'); // positive, negative, neutral
+            $table->integer('duration')->default(6); // turns remaining
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('social_trends');
